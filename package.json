@@ -1,0 +1,464 @@
+{
+  "name": "vscode-well-written",
+  "displayName": "Well Written",
+  "description": "A swiss army tool for novel writers - draft organization, scene markers, and repetition detection",
+  "version": "2.3.0",
+  "publisher": "ZakladWebdeweloperski",
+  "author": {
+    "name": "ZakladWebdeweloperski"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zakladwebdeweloperski/vscode-well-written-release"
+  },
+    "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test",
+    "test-ui": "extest setup-and-run test/ui/*.test.js",
+    "vscode:prepublish": "npm run build && npm run copy-to-release",
+    "build": "npm run build:webviews && npm run esbuild-base -- --minify",
+    "build:webviews": "webpack --config webpack.webview.config.js --mode production",
+    "build:webviews:dev": "webpack --config webpack.webview.config.js --mode development",
+    "watch:webviews": "webpack --config webpack.webview.config.js --mode development --watch",
+    "esbuild-base": "esbuild ./src/extension.js --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "esbuild": "npm run build:webviews:dev && npm run esbuild-base -- --sourcemap",
+    "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
+    "copy-to-release": "node scripts/copy-to-release.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "license": "MIT",
+  "icon": "img/icon.png",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Formatters",
+    "Linters",
+    "Other",
+    "Notebooks"
+  ],
+  "keywords": [
+    "writing",
+    "novel",
+    "draft",
+    "author",
+    "creative writing",
+    "manuscript",
+    "scene markers",
+    "repetition detection",
+    "wrt"
+  ],
+  "activationEvents": [
+    "onLanguage:wrt",
+    "onView:wellWrittenStoryPlanning"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "wrt",
+        "aliases": [
+          "Well Written Draft",
+          "wrt"
+        ],
+        "extensions": [
+          ".wrt"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "vscode-well-written.toggleRepetitionMode",
+        "title": "Well Written: Toggle Repetition Mode"
+      },
+      {
+        "command": "vscode-well-written.toggleSceneMarkerVisibility",
+        "title": "Well Written: Toggle Scene Marker Visibility"
+      },
+      {
+        "command": "vscode-well-written.createCharacter",
+        "title": "Well Written: Create Character Card",
+        "icon": "$(add)"
+      },
+      {
+        "command": "vscode-well-written.editCharacter",
+        "title": "Well Written: Edit Character Card"
+      },
+      {
+        "command": "vscode-well-written.deleteCharacter",
+        "title": "Well Written: Delete Character Card",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vscode-well-written.refreshCharacters",
+        "title": "Well Written: Refresh Character List",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vscode-well-written.findCharacterTags",
+        "title": "Well Written: Find Character Tags in Drafts",
+        "icon": "$(search)"
+      },
+      {
+        "command": "vscode-well-written.migrateCharactersToV2",
+        "title": "Well Written: Migrate Characters to v2.0.0",
+        "icon": "$(database)"
+      },
+      {
+        "command": "vscode-well-written.openTags",
+        "title": "Well Written: Open Tags Database",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "vscode-well-written.scanTags",
+        "title": "Well Written: Scan Workspace for Tags",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "vscode-well-written.createCompilation",
+        "title": "Well Written: Create Compilation",
+        "icon": "$(add)"
+      },
+      {
+        "command": "vscode-well-written.editCompilation",
+        "title": "Well Written: Edit Compilation"
+      },
+      {
+        "command": "vscode-well-written.deleteCompilation",
+        "title": "Well Written: Delete Compilation",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vscode-well-written.refreshCompilations",
+        "title": "Well Written: Refresh Compilations",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vscode-well-written.compileNow",
+        "title": "Well Written: Compile Now",
+        "icon": "$(play)"
+      },
+      {
+        "command": "vscode-well-written.openEvents",
+        "title": "Well Written: Open Story Events",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "vscode-well-written.refreshEvents",
+        "title": "Well Written: Refresh Events",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vscode-well-written.openOutline",
+        "title": "Well Written: Open Story Outline",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "vscode-well-written.refreshOutline",
+        "title": "Well Written: Refresh Outline",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vscode-well-written.openTestWebview",
+        "title": "Well Written: Open Test Webview",
+        "icon": "$(beaker)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "wellWritten",
+          "title": "Well Written",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "views": {
+      "wellWritten": [
+        {
+          "id": "wellWrittenCharacters",
+          "name": "Characters",
+          "icon": "$(account)",
+          "contextualTitle": "Character Cards"
+        },
+        {
+          "id": "wellWrittenCompilations",
+          "name": "Compilations",
+          "icon": "$(file-zip)",
+          "contextualTitle": "Compilations"
+        },
+        {
+          "id": "wellWrittenStoryPlanning",
+          "name": "Story Planning",
+          "icon": "$(calendar)",
+          "contextualTitle": "Story Planning"
+        },
+        {
+          "id": "wellWrittenTest",
+          "name": "Test",
+          "icon": "$(beaker)",
+          "contextualTitle": "Test",
+          "when": "inDebugMode"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "vscode-well-written.createCharacter",
+          "when": "view == wellWrittenCharacters",
+          "group": "navigation"
+        },
+        {
+          "command": "vscode-well-written.refreshCharacters",
+          "when": "view == wellWrittenCharacters",
+          "group": "navigation"
+        },
+        {
+          "command": "vscode-well-written.createCompilation",
+          "when": "view == wellWrittenCompilations",
+          "group": "navigation"
+        },
+        {
+          "command": "vscode-well-written.refreshCompilations",
+          "when": "view == wellWrittenCompilations",
+          "group": "navigation"
+        },
+        {
+          "command": "vscode-well-written.openEvents",
+          "when": "view == wellWrittenStoryPlanning",
+          "group": "navigation"
+        },
+        {
+          "command": "vscode-well-written.refreshEvents",
+          "when": "view == wellWrittenStoryPlanning",
+          "group": "navigation"
+        },
+        {
+          "command": "vscode-well-written.openOutline",
+          "when": "view == wellWrittenStoryPlanning",
+          "group": "navigation"
+        },
+        {
+          "command": "vscode-well-written.refreshOutline",
+          "when": "view == wellWrittenStoryPlanning",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "vscode-well-written.editCharacter",
+          "when": "view == wellWrittenCharacters && viewItem == character"
+        },
+        {
+          "command": "vscode-well-written.findCharacterTags",
+          "when": "view == wellWrittenCharacters && viewItem == character"
+        },
+        {
+          "command": "vscode-well-written.deleteCharacter",
+          "when": "view == wellWrittenCharacters && viewItem == character",
+          "group": "inline"
+        },
+        {
+          "command": "vscode-well-written.editCompilation",
+          "when": "view == wellWrittenCompilations && viewItem == compilation"
+        },
+        {
+          "command": "vscode-well-written.compileNow",
+          "when": "view == wellWrittenCompilations && viewItem == compilation",
+          "group": "inline"
+        },
+        {
+          "command": "vscode-well-written.deleteCompilation",
+          "when": "view == wellWrittenCompilations && viewItem == compilation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "vscode-well-written.toggleRepetitionMode",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorLangId == wrt"
+      },
+      {
+        "command": "vscode-well-written.toggleSceneMarkerVisibility",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h",
+        "when": "editorLangId == wrt"
+      }
+    ],
+    "configuration": {
+      "title": "Well Written",
+      "properties": {
+        "wellWritten.sceneMarkers.color": {
+          "type": "string",
+          "default": "",
+          "description": "Color for scene markers. Leave empty to use theme color (editorLineNumber.activeForeground). Examples: #6495ED, rgb(100, 149, 237), rgba(100, 149, 237, 0.8)"
+        },
+        "wellWritten.repetitionMode.colors": {
+          "type": "array",
+          "default": [
+            "rgba(255, 99, 132, 0.35)",
+            "rgba(54, 162, 235, 0.35)",
+            "rgba(255, 206, 86, 0.35)",
+            "rgba(75, 192, 192, 0.35)",
+            "rgba(153, 102, 255, 0.35)",
+            "rgba(255, 159, 64, 0.35)",
+            "rgba(199, 199, 199, 0.35)",
+            "rgba(83, 102, 255, 0.35)",
+            "rgba(255, 99, 255, 0.35)",
+            "rgba(99, 255, 132, 0.35)",
+            "rgba(255, 180, 128, 0.35)",
+            "rgba(128, 255, 212, 0.35)",
+            "rgba(212, 128, 255, 0.35)",
+            "rgba(255, 128, 128, 0.35)",
+            "rgba(128, 212, 255, 0.35)",
+            "rgba(255, 255, 128, 0.35)",
+            "rgba(180, 255, 128, 0.35)",
+            "rgba(255, 128, 212, 0.35)",
+            "rgba(128, 255, 128, 0.35)",
+            "rgba(255, 212, 128, 0.35)",
+            "rgba(128, 180, 255, 0.35)",
+            "rgba(255, 128, 180, 0.35)",
+            "rgba(180, 128, 255, 0.35)",
+            "rgba(128, 255, 180, 0.35)"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Colors for repetition highlighting. Each repeated word gets a unique color. Use semi-transparent colors (rgba) for best results. 24 colors by default for maximum distinction."
+        },
+        "wellWritten.wordCount.enabledFileTypes": {
+          "type": "array",
+          "default": [
+            ".wrt",
+            ".md",
+            ".txt"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "File extensions that should display word count in status bar. Include the dot (e.g., '.wrt', '.md', '.txt')"
+        },
+        "wellWritten.wordCount.wordsPerPage": {
+          "type": "number",
+          "default": 250,
+          "minimum": 1,
+          "description": "Number of words per page for page count calculation. Standard book page is typically 250-300 words."
+        },
+        "wellWritten.wordCount.countSingleLetters": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include single-letter words (like 'I', 'a') in word count."
+        },
+        "wellWritten.comments.color": {
+          "type": "string",
+          "default": "",
+          "description": "Color for comments (// and /* */). Leave empty to use theme color (descriptionForeground). Examples: #808080, rgb(128, 128, 128), rgba(128, 128, 128, 0.8)"
+        },
+        "wellWritten.goalCounter.dailyGoal": {
+          "type": "number",
+          "default": 500,
+          "minimum": 1,
+          "description": "Daily writing goal in words. Click the goal counter in status bar to start/stop tracking."
+        },
+        "wellWritten.events.showMonthDividers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display month dividers (YYYY-MM headers) between events to visually separate events by month."
+        },
+        "wellWritten.characterCard.defaultFields": {
+          "type": "array",
+          "default": [],
+          "description": "Global default custom fields for character cards. These fields will be available in all projects. Format: [{\"id\": \"field-id\", \"type\": \"text|textarea|select|number|date|boolean\", \"label\": \"Field Label\", \"options\": [\"option1\", \"option2\"] (for select type)}]",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique identifier for the field"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "textarea",
+                  "select",
+                  "number",
+                  "date",
+                  "boolean"
+                ],
+                "description": "Type of input field"
+              },
+              "label": {
+                "type": "string",
+                "description": "Display label for the field"
+              },
+              "section": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "physical",
+                  "info",
+                  "custom"
+                ],
+                "default": "custom",
+                "description": "Which section of the form to display the field in"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Options for select type fields"
+              },
+              "defaultValue": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ],
+                "description": "Default value for the field"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "label"
+            ]
+          }
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[wrt]": {
+        "editor.lineNumbers": "off",
+        "editor.foldingStrategy": "auto"
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.105.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "css-loader": "^7.1.2",
+    "css-minimizer-webpack-plugin": "^7.0.0",
+    "esbuild": "^0.24.2",
+    "eslint": "^9.36.0",
+    "html-loader": "^5.1.0",
+    "html-webpack-plugin": "^5.6.3",
+    "mini-css-extract-plugin": "^2.9.2",
+    "terser-webpack-plugin": "^5.3.10",
+    "vscode-extension-tester": "^8.19.0",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "docx": "^9.5.1"
+  }
+}
