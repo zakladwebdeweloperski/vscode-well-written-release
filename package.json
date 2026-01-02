@@ -2,7 +2,7 @@
   "name": "vscode-well-written",
   "displayName": "Well Written",
   "description": "A swiss army tool for novel writers - draft organization, scene markers, and repetition detection",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "publisher": "ZakladWebdeweloperski",
   "author": {
     "name": "ZakladWebdeweloperski"
@@ -146,6 +146,18 @@
         "icon": "$(calendar)"
       },
       {
+        "command": "vscode-well-written.events.navigatePrevious",
+        "title": "Well Written: Navigate to Previous Event"
+      },
+      {
+        "command": "vscode-well-written.events.navigateNext",
+        "title": "Well Written: Navigate to Next Event"
+      },
+      {
+        "command": "vscode-well-written.events.deleteFocused",
+        "title": "Well Written: Delete Focused Event"
+      },
+      {
         "command": "vscode-well-written.refreshEvents",
         "title": "Well Written: Refresh Events",
         "icon": "$(refresh)"
@@ -154,6 +166,18 @@
         "command": "vscode-well-written.openOutline",
         "title": "Well Written: Open Story Outline",
         "icon": "$(list-tree)"
+      },
+      {
+        "command": "vscode-well-written.outline.navigatePrevious",
+        "title": "Well Written: Navigate to Previous Outline Element"
+      },
+      {
+        "command": "vscode-well-written.outline.navigateNext",
+        "title": "Well Written: Navigate to Next Outline Element"
+      },
+      {
+        "command": "vscode-well-written.outline.deleteFocused",
+        "title": "Well Written: Delete Focused Outline Element"
       },
       {
         "command": "vscode-well-written.refreshOutline",
@@ -288,6 +312,42 @@
         "key": "ctrl+alt+h",
         "mac": "cmd+alt+h",
         "when": "editorLangId == wrt"
+      },
+      {
+        "command": "vscode-well-written.events.navigatePrevious",
+        "key": "alt+up",
+        "mac": "alt+up",
+        "when": "activeWebviewPanelId == 'wellWrittenEvents'"
+      },
+      {
+        "command": "vscode-well-written.events.navigateNext",
+        "key": "alt+down",
+        "mac": "alt+down",
+        "when": "activeWebviewPanelId == 'wellWrittenEvents'"
+      },
+      {
+        "command": "vscode-well-written.events.deleteFocused",
+        "key": "alt+delete",
+        "mac": "alt+delete",
+        "when": "activeWebviewPanelId == 'wellWrittenEvents'"
+      },
+      {
+        "command": "vscode-well-written.outline.navigatePrevious",
+        "key": "alt+up",
+        "mac": "alt+up",
+        "when": "activeWebviewPanelId == 'wellWrittenOutline'"
+      },
+      {
+        "command": "vscode-well-written.outline.navigateNext",
+        "key": "alt+down",
+        "mac": "alt+down",
+        "when": "activeWebviewPanelId == 'wellWrittenOutline'"
+      },
+      {
+        "command": "vscode-well-written.outline.deleteFocused",
+        "key": "alt+delete",
+        "mac": "alt+delete",
+        "when": "activeWebviewPanelId == 'wellWrittenOutline'"
       }
     ],
     "configuration": {

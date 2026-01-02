@@ -336,7 +336,7 @@ Organize your story structure with Parts, Chapters, and Fragments:
 
 | Shortcut | Action | Details |
 |----------|--------|---------|
-| **`Alt+Delete`** or **`Alt+Backspace`** | Delete focused element | Deletes Part/Chapter/Fragment with confirmation (skips confirmation if empty) |
+| **`Alt+Delete`** | Delete focused element | Deletes Part/Chapter/Fragment with confirmation (skips confirmation if empty) |
 | **`Alt+Up`** | Focus previous element | Moves focus to previous Part/Chapter/Fragment or same button type |
 | **`Alt+Down`** | Focus next element | Moves focus to next Part/Chapter/Fragment or same button type |
 | **`Enter`** | Create new element | When focused on label input, creates new element below and focuses it |
@@ -344,7 +344,7 @@ Organize your story structure with Parts, Chapters, and Fragments:
 | **`Escape`** | Fold and focus fold button | When inside fragment details, closes fragment and focuses fold button |
 
 **Tips:**
-- Press `Alt+Delete` (or `Alt+Backspace`) on empty elements to delete instantly without confirmation
+- Press `Alt+Delete` on empty elements to delete instantly without confirmation
 - Use `Alt+Up/Down` to quickly navigate between chapters or fragments
 - Press `Enter` on a fragment's fold button to expand and start writing description
 - Press `Escape` when editing to close the fragment and return to fold button
@@ -380,7 +380,7 @@ Timeline management for your story events:
 
 | Shortcut | Action | Details |
 |----------|--------|---------|
-| **`Alt+Delete`** or **`Alt+Backspace`** | Delete focused event | Deletes event with confirmation (skips confirmation if empty) |
+| **`Alt+Delete`** | Delete focused event | Deletes event with confirmation (skips confirmation if empty) |
 | **`Alt+Up`** | Focus previous event | Moves focus to previous event in timeline or same button type |
 | **`Alt+Down`** | Focus next event | Moves focus to next event in timeline or same button type |
 | **`Enter`** | Create new event | When focused on label input, creates new event below and focuses it |
@@ -388,7 +388,7 @@ Timeline management for your story events:
 | **`Escape`** | Fold and focus fold button | When inside event details, closes event and focuses fold button |
 
 **Tips:**
-- Press `Alt+Delete` (or `Alt+Backspace`) on empty events to delete instantly without confirmation
+- Press `Alt+Delete` on empty events to delete instantly without confirmation
 - Use `Alt+Up/Down` to navigate chronologically through your timeline
 - Press `Enter` on an event's fold button to expand and start editing
 - Press `Escape` when editing to close the event and return to fold button
@@ -419,10 +419,16 @@ Timeline management for your story events:
 
 ## Commands
 
+**Draft Files (.wrt):**
+
 | Command | Shortcut | Description |
 |---------|----------|-------------|
 | **Well Written: Toggle Repetition Mode** | `Ctrl+Alt+R` (Mac: `Cmd+Alt+R`) | Enable/disable repeated word highlighting |
 | **Well Written: Toggle Scene Marker Visibility** | `Ctrl+Alt+H` (Mac: `Cmd+Alt+H`) | Show/hide scene markers (`$`, `$$`, `$$$`) from view |
+
+> **Note:** All keyboard shortcuts can be customized via **File → Preferences → Keyboard Shortcuts** (or **Code → Settings → Keyboard Shortcuts** on Mac). Search for "Well Written" to see all available commands.
+>
+> See [Outline System](#-outline-system) and [Events System](#-events-system) sections for panel-specific shortcuts.
 
 ## Settings
 

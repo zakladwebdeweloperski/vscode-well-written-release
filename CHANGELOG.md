@@ -1,5 +1,36 @@
 # Change Log
 
+## [2.4.0] - 2026-01-02
+
+### Added
+- **Customizable Keyboard Shortcuts**: All panel-specific shortcuts are now exposed as VS Code commands
+  - Users can customize shortcuts via File → Preferences → Keyboard Shortcuts
+  - Search for "Well Written" to see all available commands
+  - Events panel: Navigate Previous/Next (`Alt+Up`/`Alt+Down`), Delete Focused (`Alt+Delete`)
+  - Outline panel: Navigate Previous/Next (`Alt+Up`/`Alt+Down`), Delete Focused (`Alt+Delete`)
+- **Ctrl+Click Fold/Unfold All**: Click fold/unfold buttons while holding Ctrl to fold/unfold all items
+  - Works on events, chapters, fragments, and month sections
+  - Respects current state: if item is expanded, folds all; if collapsed, unfolds all
+
+### Changed
+- **View Options Styling**: Unified options card styling between Events and Outline panels
+  - Moved common `.view-options` styles to shared CSS
+  - Consistent horizontal layout with proper spacing
+- **Delete Confirmation Focus**: When delete confirmation modal appears, the confirm button is now focused
+  - Allows immediate confirmation with Enter key
+  - Applies to both Events and Outline panels
+- **Keyboard Shortcut Simplification**: Removed `Alt+Backspace` as delete shortcut
+  - Conflicted with browser's undo functionality in webviews
+  - Only `Alt+Delete` is now used for deletion
+
+### Fixed
+- **Alt+Delete Now Works**: Fixed keyboard deletion not working when input had content
+  - Previously blocked deletion if input field contained text
+  - Now correctly triggers delete confirmation regardless of input state
+- **Month Section Fold/Unfold**: Fixed Ctrl+Click not working on month sections in Events
+  - Backend was using wrong property name (`date` instead of `datetime`)
+  - Fixed month key extraction logic to match frontend grouping
+
 ## [2.3.0] - 2025-12-29
 
 ### Added
