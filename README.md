@@ -148,6 +148,7 @@ If upgrading from v1.x, use the **"Well Written: Migrate Characters to v2.0.0"**
 
 **Basic Information:**
 - **Name** and **Surname**: Character's full name
+- **Alias**: Short identifier for folder naming (letters, digits, underscore; uppercase)
 - **Nicknames**: Multiple nickname support
 - **Age**: Character's age (numeric)
 - **Gender**: Select from Male/Female/Other dropdown
@@ -323,14 +324,16 @@ Organize your story structure with Parts, Chapters, and Fragments:
 - 📅 **Date Tracking** - Track when story events occur in your timeline
 - ↔️ **Event Sync** - Sync title, description, date, tags, and characters from linked events
 - ✨ **Title Tag Extraction** - Type `#tagname` in fragment titles to automatically add tags (v2.3.0)
+- 👤 **Title Alias Extraction** - Type `@ALIAS` in fragment titles to attach characters (v2.4.1)
 
-**Title Tag Extraction (v2.3.0):**
+**Title Tag & Alias Extraction (v2.3.0+):**
 - Type tags directly in fragment titles using `#tagname` syntax
-- Tags automatically extracted when pressing Enter or on blur (losing focus)
-- Example: "Confrontation at #tavern with #gandalf" → Adds TAVERN and GANDALF tags
+- Type character aliases using `@ALIAS` syntax (v2.4.1)
+- Tags and characters automatically extracted when pressing Enter or on blur (losing focus)
+- Example: "Confrontation at #tavern with @GANDALF" → Adds TAVERN tag and GANDALF character
 - Tags are validated (letters, digits, underscore only) and converted to uppercase
-- Duplicate tags prevented with case-insensitive checking
-- Works seamlessly with manual tag input
+- Duplicate tags/characters prevented with case-insensitive checking
+- Works seamlessly with manual tag and character input
 
 **Keyboard Shortcuts:**
 
@@ -367,14 +370,16 @@ Timeline management for your story events:
 - 📝 **Rich Details** - Add descriptions and metadata to each event
 - 🔗 **Outline Integration** - Link events to outline fragments for synchronization
 - ✨ **Title Tag Extraction** - Type `#tagname` in event titles to automatically add tags (v2.3.0)
+- 👤 **Title Alias Extraction** - Type `@ALIAS` in event titles to attach characters (v2.4.1)
 
-**Title Tag Extraction (v2.3.0):**
+**Title Tag & Alias Extraction (v2.3.0+):**
 - Type tags directly in event titles using `#tagname` syntax
-- Tags automatically extracted when pressing Enter or on blur (losing focus)
-- Example: "Battle of #winterfell with #stark" → Adds WINTERFELL and STARK tags
+- Type character aliases using `@ALIAS` syntax (v2.4.1)
+- Tags and characters automatically extracted when pressing Enter or on blur (losing focus)
+- Example: "Battle of #winterfell with @STARK" → Adds WINTERFELL tag and STARK character
 - Tags are validated (letters, digits, underscore only) and converted to uppercase
-- Duplicate tags prevented with case-insensitive checking
-- Works seamlessly with manual tag input
+- Duplicate tags/characters prevented with case-insensitive checking
+- Works seamlessly with manual tag and character input
 
 **Keyboard Shortcuts:**
 

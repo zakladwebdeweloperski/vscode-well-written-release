@@ -1,5 +1,28 @@
 # Change Log
 
+## [2.4.1] - 2026-01-07
+
+### Added
+- **Character Alias Field**: Added dedicated alias field to character cards
+  - Located after surname in the same row as name
+  - Validated like tags: only letters, digits, and underscores allowed
+  - Automatically converted to uppercase for consistency
+  - Used in folder naming structure (`name-surname-alias-hash`)
+  - Previously folder naming used first nickname; now uses dedicated alias field
+  - **Duplicate prevention**: Aliases must be unique across all characters
+
+- **@ALIAS Title Parsing**: Automatically attach characters to Events and Fragments by typing aliases
+  - Type `@ALIAS` in event or fragment titles (e.g., "Meeting with @DOC and @SHERLOCK")
+  - Characters are automatically attached when pressing Enter or on blur
+  - Works alongside existing `#TAG` syntax for tags
+  - Alias map stored in `.well-written/aliases.json` for fast lookups
+
+### Fixed
+- **Character Creation Duplicate Prevention**: Form now switches to edit mode after first save
+  - After creating a character, form automatically receives the character ID
+  - Subsequent saves update the existing character instead of creating duplicates
+  - Save button temporarily disabled during save operation to prevent rapid clicks
+
 ## [2.4.0] - 2026-01-02
 
 ### Added
